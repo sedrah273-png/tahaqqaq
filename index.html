@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071b18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="تحقّق">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>تحقّق | الحقيقة تستحق التحقق</title>
+<style>
+:root{color-scheme:dark;--bg:#071b18;--panel:#102a25;--line:#245248;--mint:#72e0bd;--muted:#a8c2ba}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#174b3e 0,transparent 35%),var(--bg);color:#f2fff9;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+main{max-width:760px;margin:auto;padding:28px 18px 50px}.top{display:flex;align-items:center;gap:12px;margin:12px 0 36px}.logo{width:48px;height:48px;border-radius:16px;background:#143d32;display:grid;place-items:center;color:var(--mint);font-size:26px;border:1px solid var(--line)}
+h1{font-size:27px;margin:0}small,.muted{color:var(--muted)}.hero{margin-bottom:26px}.hero h2{font-size:30px;line-height:1.35;margin:0 0 8px}.hero p{color:var(--muted);line-height:1.8;margin:0}
+.panel{background:linear-gradient(145deg,#102a25,#0b211d);border:1px solid var(--line);border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 18px 50px #0003}
+label{display:block;margin-bottom:10px;font-weight:700}textarea{width:100%;min-height:130px;background:#071b18;border:1px solid #315e52;border-radius:14px;color:white;padding:14px;font:inherit;resize:vertical;outline:none}textarea:focus{border-color:var(--mint)}
+button{width:100%;border:0;border-radius:14px;padding:15px;margin-top:14px;background:var(--mint);color:#06231b;font-size:16px;font-weight:800}
+.note{font-size:13px;line-height:1.8;color:var(--muted)}.features{display:grid;grid-template-columns:1fr 1fr;gap:12px}.feature{padding:15px;border:1px solid var(--line);border-radius:16px;background:#0c241f}.feature b{display:block;margin-bottom:6px;color:var(--mint)}#result{display:none;line-height:1.8}
+@media(max-width:480px){.hero h2{font-size:25px}.features{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="logo">✓</div><div><h1>تحقّق</h1><small>الحقيقة تستحق التحقق</small></div></header>
+<section class="hero"><h2>لا تصدّق كل ما تراه.<br><span style="color:var(--mint)">تحقّق قبل أن تنشر.</span></h2><p>مساحة تساعدك على فحص المعلومات والروابط والوسائط، والرجوع إلى المصادر قبل مشاركة أي محتوى.</p></section>
+<section class="panel"><label for="claim">ما المعلومة التي تريد التحقق منها؟</label><textarea id="claim" placeholder="الصق الخبر أو الادعاء هنا..."></textarea><button id="check">ابدأ التحقق</button><p class="note">هذه نسخة أولية للواجهة فقط. لم يتم ربطها بمحركات البحث بعد، لذلك لن تصدر حكمًا بصحة الادعاء.</p><div id="result" class="note"></div></section>
+<section class="features"><div class="feature"><b>أثر المعلومة</b><span class="muted">تتبّع مصدر الادعاء وسياقه.</span></div><div class="feature"><b>فحص الروابط</b><span class="muted">تمهيد لفحص الروابط المشبوهة.</span></div><div class="feature"><b>تحليل الوسائط</b><span class="muted">مراجعة الصور والمقاطع لاحقًا.</span></div><div class="feature"><b>شهادة التحقق</b><span class="muted">مشاركة نتيجة الفحص وأدلتها.</span></div></section>
+<footer class="note" style="text-align:center;margin-top:28px">إعداد: سدره مؤيد · مشروع بصمتي نزاهة</footer>
+</main><script>
+document.getElementById('check').addEventListener('click',()=>{const v=document.getElementById('claim').value.trim(),r=document.getElementById('result');r.style.display='block';r.textContent=v?'تم استلام الادعاء. عند ربط مصادر البحث سنعرض الأدلة والروابط وتاريخ النشر هنا.':'اكتبي الادعاء أولًا.'});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script></body></html>

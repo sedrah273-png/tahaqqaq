@@ -44,7 +44,29 @@ footer{text-align:center;color:#668177;font-size:10px;margin-top:25px}
 </main><script>
 const tabs=document.querySelectorAll('.tab');tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));t.classList.add('active');['claim','link','media'].forEach(id=>document.getElementById(id).hidden=id!==t.dataset.tab);document.getElementById('result').style.display='none'}));
 function show(msg){const r=document.getElementById('result');r.textContent=msg;r.style.display='block'}
-document.getElementById('claimBtn').onclick=()=>show(document.getElementById('claimText').value.trim()?'تم استلام الادعاء. بعد ربط مصادر البحث سنعرض هنا الأدلة والمراجع وتاريخ النشر.':'اكتبي الادعاء أولًا.');
+document.getElementById('claimBtn').onclick = async () => {
+  const claim = document.getElementById('claimText').value.trim();
+
+  if (!claim) {
+    show('اكتبي الادعاء أولًا.');
+    return;
+  }
+
+  show('جارٍ إرسال الادعاء إلى خدمة تحقّق...');
+
+  try {
+    const response = await fetch('https://tahaqqaq-api.sedrah273-fd7.workers.dev', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ claim })
+    });
+
+    const data = await response.json();
+    show(data.message || 'تم استلام الادعاء.');
+  } catch (error) {
+    show('تعذر الاتصال بالخدمة. حاولي مرة أخرى.');
+  }
+};
 document.getElementById('linkBtn').onclick=()=>{const v=document.getElementById('linkText').value.trim();show(v?'تم استلام الرابط للفحص. لم يتم الاتصال بخدمة فحص الروابط بعد.':'أدخلي الرابط أولًا.')};
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>

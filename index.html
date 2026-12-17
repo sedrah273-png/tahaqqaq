@@ -121,6 +121,60 @@ document.getElementById('claimBtn').onclick = async () => {
     show(error.message || 'تعذر الاتصال بالخدمة. حاولي مرة أخرى.');
   }
 };
-document.getElementById('linkBtn').onclick=()=>{const v=document.getElementById('linkText').value.trim();show(v?'تم استلام الرابط للفحص. لم يتم الاتصال بخدمة فحص الروابط بعد.':'أدخلي الرابط أولًا.')};
+document.getElementById('linkBtn').onclick = async () => {
+  const link = document.getElementById('linkText').value.trim();
+
+  if (!link) {
+    show('أدخلي الرابط أولًا.');
+    return;
+  }
+
+  show('جارٍ فحص الرابط...');
+
+  try {
+    const response = await fetch(
+      'https://tahaqqaq-api.sedrah273-fd7.workers.dev',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'check_link',
+          url: link
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || 'تعذر فحص الرابط.');
+    }
+
+    const result = document.getElementById('result');
+    result.replaceChildren();
+    result.style.display = 'block';
+
+    const title = document.createElement('h3');
+    title.textContent = data.message;
+    result.appendChild(title);
+
+    const domain = document.createElement('p');
+    domain.textContent = data.domain || '';
+    result.appendChild(domain);
+
+    (data.warnings || []).forEach(warning => {
+      const item = document.createElement('p');
+      item.textContent = '⚠️ ' + warning;
+      result.appendChild(item);
+    });
+
+    const note = document.createElement('p');
+    note.textContent = data.note || '';
+    result.appendChild(note);
+
+  } catch (error) {
+    show(error.message || 'تعذر الاتصال بالخدمة.');
+  }
+};
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>

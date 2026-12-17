@@ -1,34 +1,50 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#071b18">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="تحقّق">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon.svg">
-<title>تحقّق | الحقيقة تستحق التحقق</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071512"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="تحقّق">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.svg">
+<title>تحقّق | مركز النزاهة الرقمية</title>
 <style>
-:root{color-scheme:dark;--bg:#071b18;--panel:#102a25;--line:#245248;--mint:#72e0bd;--muted:#a8c2ba}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#174b3e 0,transparent 35%),var(--bg);color:#f2fff9;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
-main{max-width:760px;margin:auto;padding:28px 18px 50px}.top{display:flex;align-items:center;gap:12px;margin:12px 0 36px}.logo{width:48px;height:48px;border-radius:16px;background:#143d32;display:grid;place-items:center;color:var(--mint);font-size:26px;border:1px solid var(--line)}
-h1{font-size:27px;margin:0}small,.muted{color:var(--muted)}.hero{margin-bottom:26px}.hero h2{font-size:30px;line-height:1.35;margin:0 0 8px}.hero p{color:var(--muted);line-height:1.8;margin:0}
-.panel{background:linear-gradient(145deg,#102a25,#0b211d);border:1px solid var(--line);border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 18px 50px #0003}
-label{display:block;margin-bottom:10px;font-weight:700}textarea{width:100%;min-height:130px;background:#071b18;border:1px solid #315e52;border-radius:14px;color:white;padding:14px;font:inherit;resize:vertical;outline:none}textarea:focus{border-color:var(--mint)}
-button{width:100%;border:0;border-radius:14px;padding:15px;margin-top:14px;background:var(--mint);color:#06231b;font-size:16px;font-weight:800}
-.note{font-size:13px;line-height:1.8;color:var(--muted)}.features{display:grid;grid-template-columns:1fr 1fr;gap:12px}.feature{padding:15px;border:1px solid var(--line);border-radius:16px;background:#0c241f}.feature b{display:block;margin-bottom:6px;color:var(--mint)}#result{display:none;line-height:1.8}
-@media(max-width:480px){.hero h2{font-size:25px}.features{grid-template-columns:1fr}}
-</style>
-</head>
-<body><main>
-<header class="top"><div class="logo">✓</div><div><h1>تحقّق</h1><small>الحقيقة تستحق التحقق</small></div></header>
-<section class="hero"><h2>لا تصدّق كل ما تراه.<br><span style="color:var(--mint)">تحقّق قبل أن تنشر.</span></h2><p>مساحة تساعدك على فحص المعلومات والروابط والوسائط، والرجوع إلى المصادر قبل مشاركة أي محتوى.</p></section>
-<section class="panel"><label for="claim">ما المعلومة التي تريد التحقق منها؟</label><textarea id="claim" placeholder="الصق الخبر أو الادعاء هنا..."></textarea><button id="check">ابدأ التحقق</button><p class="note">هذه نسخة أولية للواجهة فقط. لم يتم ربطها بمحركات البحث بعد، لذلك لن تصدر حكمًا بصحة الادعاء.</p><div id="result" class="note"></div></section>
-<section class="features"><div class="feature"><b>أثر المعلومة</b><span class="muted">تتبّع مصدر الادعاء وسياقه.</span></div><div class="feature"><b>فحص الروابط</b><span class="muted">تمهيد لفحص الروابط المشبوهة.</span></div><div class="feature"><b>تحليل الوسائط</b><span class="muted">مراجعة الصور والمقاطع لاحقًا.</span></div><div class="feature"><b>شهادة التحقق</b><span class="muted">مشاركة نتيجة الفحص وأدلتها.</span></div></section>
-<footer class="note" style="text-align:center;margin-top:28px">إعداد: سدره مؤيد · مشروع بصمتي نزاهة</footer>
+:root{--bg:#061411;--panel:#0d211c;--panel2:#102a23;--line:#1d4035;--mint:#65e6b7;--text:#effff8;--muted:#8eaaa0;--gold:#e9c77b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#174a3b 0,transparent 38%),linear-gradient(160deg,#071713,#06110f 65%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:900px;margin:auto;padding:22px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;margin:6px 0 28px}.brand{display:flex;gap:12px;align-items:center}.mark{width:48px;height:48px;border:1px solid #34725e;border-radius:15px;background:linear-gradient(145deg,#174b3b,#0c2820);display:grid;place-items:center;color:var(--mint);font-size:25px;box-shadow:0 8px 30px #0005}.brand h1{font-size:22px;margin:0;letter-spacing:.2px}.brand small{color:var(--muted)}.status{font-size:11px;color:var(--mint);border:1px solid #285e4b;background:#0d2b21;border-radius:30px;padding:8px 11px}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:22px 0 22px}.eyebrow{color:var(--mint);font-size:11px;letter-spacing:1.5px;font-weight:800}.hero h2{font-size:clamp(27px,6vw,42px);line-height:1.25;margin:9px 0}.hero p{color:var(--muted);line-height:1.8;margin:0;max-width:540px;font-size:14px}.orb{width:108px;height:108px;flex:none;border-radius:50%;border:1px solid #2b6853;background:radial-gradient(circle at 35% 30%,#276a50,#0b211b 68%);display:grid;place-items:center;color:var(--mint);font-size:38px;box-shadow:0 0 55px #38b98722}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.stat{background:#0b201b;border:1px solid var(--line);border-radius:15px;padding:13px}.stat b{display:block;color:var(--mint);font-size:18px}.stat span{color:var(--muted);font-size:11px}
+.card{background:linear-gradient(145deg,#10271fdd,#0a1c17ee);border:1px solid var(--line);border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 18px 45px #0003}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.cardhead h3{font-size:16px;margin:0}.tag{font-size:10px;color:var(--gold);border:1px solid #6a5830;background:#30271866;border-radius:30px;padding:6px 9px}
+.tabs{display:flex;gap:8px;overflow:auto;margin:0 0 15px;padding-bottom:4px}.tab{white-space:nowrap;border:1px solid var(--line);background:#091a15;color:var(--muted);border-radius:12px;padding:10px 13px;font:inherit;font-size:12px}.tab.active{color:#062219;background:var(--mint);border-color:var(--mint);font-weight:800}
+label{display:block;font-size:13px;font-weight:700;margin:0 0 9px}textarea,input{width:100%;background:#061511;border:1px solid #285143;border-radius:13px;color:white;padding:14px;font:inherit;outline:none}textarea{min-height:116px;resize:vertical}textarea:focus,input:focus{border-color:var(--mint)}.action{width:100%;border:0;border-radius:13px;background:linear-gradient(90deg,#72edc0,#42c99b);color:#062219;font-weight:900;font-size:14px;padding:14px;margin-top:12px}.hint{font-size:11px;color:var(--muted);line-height:1.8;margin:10px 0 0}.result{display:none;margin-top:14px;padding:13px;border:1px solid #42604d;background:#14271d;border-radius:13px;color:#d7e9df;font-size:12px;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.tile{background:#0a1c17;border:1px solid var(--line);border-radius:16px;padding:15px}.tile .ico{font-size:20px;color:var(--mint)}.tile b{display:block;font-size:13px;margin:8px 0 4px}.tile span{font-size:11px;color:var(--muted);line-height:1.7}
+.timeline{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #1b392f}.dot{width:8px;height:8px;background:var(--mint);border-radius:50%;margin-top:6px;box-shadow:0 0 12px #65e6b7}.timeline b{font-size:12px}.timeline p{margin:4px 0 0;color:var(--muted);font-size:11px;line-height:1.7}
+footer{text-align:center;color:#668177;font-size:10px;margin-top:25px}
+@media(max-width:520px){.orb{width:75px;height:75px;font-size:29px}.hero{align-items:center}.stats{gap:7px}.stat{padding:10px}.stat b{font-size:16px}.grid{gap:8px}.card{padding:15px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="mark">✓</div><div><h1>تحقّق</h1><small>مركز النزاهة الرقمية</small></div></div><div class="status">● النظام التجريبي</div></header>
+<section class="hero"><div><div class="eyebrow">DIGITAL INTEGRITY PLATFORM</div><h2>الحقيقة تستحق<br><span style="color:var(--mint)">التحقّق.</span></h2><p>منصة ذكية لمراجعة الأخبار والمعلومات والروابط والوسائط، مع إظهار الأدلة والمصادر قبل اتخاذ قرار المشاركة.</p></div><div class="orb">⌁</div></section>
+<section class="stats"><div class="stat"><b>01</b><span>تحليل الادعاءات</span></div><div class="stat"><b>02</b><span>تتبّع المصادر</span></div><div class="stat"><b>03</b><span>وعي رقمي</span></div></section>
+<section class="card"><div class="cardhead"><h3>مساحة الفحص الذكي</h3><span class="tag">VERIFY CENTER</span></div>
+<nav class="tabs"><button class="tab active" data-tab="claim">تحقق من خبر</button><button class="tab" data-tab="link">فحص رابط</button><button class="tab" data-tab="media">تحليل وسائط</button></nav>
+<div id="claim"><label for="claimText">اكتبي الخبر أو المعلومة</label><textarea id="claimText" placeholder="الصقي نص الخبر أو الادعاء الذي ترغبين في التحقق منه..."></textarea><button class="action" id="claimBtn">بدء عملية التحقق ←</button></div>
+<div id="link" hidden><label for="linkText">الرابط المراد فحصه</label><input id="linkText" placeholder="https://example.com"><button class="action" id="linkBtn">فحص الرابط ←</button></div>
+<div id="media" hidden><label for="mediaFile">اختاري صورة أو مقطعًا</label><input id="mediaFile" type="file" accept="image/*,video/*"><p class="hint">هذه النسخة تعرض اختيار الملف فقط؛ تحليل التلاعب والوسائط يحتاج خدمة متخصصة لاحقًا.</p></div>
+<div class="result" id="result"></div><p class="hint">تنبيه: هذه واجهة تجريبية. لم يتم ربط محركات البحث أو قواعد التحقق بعد، لذلك لا تصدر حكمًا بصحة المحتوى.</p>
+</section>
+<section class="card"><div class="cardhead"><h3>أدوات النزاهة الرقمية</h3><span class="tag">TOOLS</span></div><div class="grid">
+<div class="tile"><div class="ico">⌕</div><b>أثر المعلومة</b><span>تتبّع المصدر الأصلي وسياق انتشار الادعاء.</span></div>
+<div class="tile"><div class="ico">⛨</div><b>سلامة الروابط</b><span>مراجعة مؤشرات الروابط والتنبيه للمخاطر.</span></div>
+<div class="tile"><div class="ico">◈</div><b>تحليل الوسائط</b><span>فحص الصور والمقاطع عند إضافة خدمة التحليل.</span></div>
+<div class="tile"><div class="ico">▤</div><b>شهادة التحقق</b><span>تقرير قابل للمشاركة يتضمن الأدلة والمصادر.</span></div>
+</div></section>
+<section class="card"><div class="cardhead"><h3>رحلة التحقق</h3><span class="tag">WORKFLOW</span></div>
+<div class="timeline"><i class="dot"></i><div><b>استلام المحتوى</b><p>إدخال خبر أو رابط أو ملف للمراجعة.</p></div></div>
+<div class="timeline"><i class="dot"></i><div><b>البحث عن الأدلة</b><p>مقارنة الادعاء بمصادر موثوقة ومستقلة.</p></div></div>
+<div class="timeline"><i class="dot"></i><div><b>عرض النتيجة</b><p>إظهار ما تدعمه الأدلة مع توضيح حدود التحقق.</p></div></div>
+</section><footer>تصميم وإعداد: سدره مؤيد · مشروع بصمتي نزاهة</footer>
 </main><script>
-document.getElementById('check').addEventListener('click',()=>{const v=document.getElementById('claim').value.trim(),r=document.getElementById('result');r.style.display='block';r.textContent=v?'تم استلام الادعاء. عند ربط مصادر البحث سنعرض الأدلة والروابط وتاريخ النشر هنا.':'اكتبي الادعاء أولًا.'});
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+const tabs=document.querySelectorAll('.tab');tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));t.classList.add('active');['claim','link','media'].forEach(id=>document.getElementById(id).hidden=id!==t.dataset.tab);document.getElementById('result').style.display='none'}));
+function show(msg){const r=document.getElementById('result');r.textContent=msg;r.style.display='block'}
+document.getElementById('claimBtn').onclick=()=>show(document.getElementById('claimText').value.trim()?'تم استلام الادعاء. بعد ربط مصادر البحث سنعرض هنا الأدلة والمراجع وتاريخ النشر.':'اكتبي الادعاء أولًا.');
+document.getElementById('linkBtn').onclick=()=>{const v=document.getElementById('linkText').value.trim();show(v?'تم استلام الرابط للفحص. لم يتم الاتصال بخدمة فحص الروابط بعد.':'أدخلي الرابط أولًا.')};
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>

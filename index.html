@@ -70,7 +70,11 @@ document.getElementById('claimBtn').onclick = async () => {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || 'تعذر تنفيذ البحث.');
+throw new Error(
+  (data.error || 'تعذر تنفيذ البحث.') +
+  (data.status ? ' | الرمز: ' + data.status : '') +
+  (data.details ? ' | التفاصيل: ' + data.details : '')
+);
     }
 
     result.replaceChildren();
